@@ -4,11 +4,13 @@ This repository contains all the necessary files to enable the Sinden Lightgun f
 
 This guide is intended for individuals with technical expertise until we refine the details and provide more comprehensive scripts, documentation, and additional resources.
 
+The driver was updated on 9th December 2026 to no longer require a custom linux kernel and works fully with mainline MiSTer.  Due to some pretty big changes there is an increased risk of issues.  If you experience issues please contact Sinden support and let me know so I can do my best to fix quickly.
+
 ## What is the Sinden Lightgun?
 
 The Sinden Lightgun is a lightgun controller compatible with modern LCD displays. Unlike other lightguns, the Sinden Lightgun works by processing the data from a video camera onboard the gun. This allows it to work without needing to attach any external IR emitters or other devices to your display. However, processing the camera data into a gun tracking position requires specialized software and a good amount of processing power.
 
-It is well known that the Sinden Lightgun performs its video crunching on the target computer device. This initially looked like it would not be possible to run on the MiSTer as the onboard ARM CPU (800Mhz) is quite underpowered and the Linux operating system is barebones. However, I have spent a lot of time developing a low-resource driver that can comfortably run on the MiSTer and also removed many required components so it can run on the streamlined Linux OS.
+The Sinden Lightgun performs its video crunching on the target computer device. This initially looked like it would not be possible to run on the MiSTer as the onboard ARM CPU (800Mhz) is quite underpowered and the Linux operating system is barebones. However, I have spent a lot of time developing a low-resource driver that can comfortably run on the MiSTer and also removed many required components so it can run on the streamlined Linux OS.
 
 ## The MiSTer Sinden Driver
 
@@ -28,7 +30,9 @@ Expect further improvements to the driver in the future.
 
 Having a joypad and a keyboard connected to your MiSTer is recommended during the configuration process, as well as the Sinden Lightgun.
 
-Your Sinden Lightgun needs v1.09 or higher firmware. To update the firmware or check the current firmware version, follow these steps:
+Your Sinden Lightgun needs v1.09 or higher firmware.  Any Sinden Lightgun purchased in the last few years should have compatible firmware already.  Additionally it needs joystick hardware mode enabled, if not, the first time you will run on the MiSTer the application will enable this BUT you will then need to physically disconnect the Sinden Lightgun, reconnect it, and reboot the MiSTer. 
+
+To update the firmware, check the current firmware version or enable joystick hardware mode, follow these steps:
 
 1. On Windows, download the latest Windows software from www.sindenlightgun.com.
 1. Connect your lightgun to your PC.
@@ -48,9 +52,9 @@ We recommend using a fresh SD card.
 
 This guide assumes the user has set up a MiSTer before and can get MiSTer working. If you haven't done this yet, we recommend using MrFusion and following some guides to get a general idea of how everything works before following this guide.
 
-## Installation
+## MiSTer Setup
 
-The following configuration has been tested and confirmed to work:
+The Sinden driver and installation scripts should work on all standard MiSTer setups, however the following configuration has been tested and confirmed to work:
 
 1. Install MiSTer using [MrFusion 2.9](https://github.com/MiSTer-devel/mr-fusion/releases/tag/v2.9). Any version should work, but 2.9, 2.7 and 2.10 have been tested.  Other MiSTer setups should work as long as on the latest version of the MiSTer files.
 1. Ensure your MiSTer is connected to the internet.
@@ -58,6 +62,8 @@ The following configuration has been tested and confirmed to work:
    - Go to Scripts on the main menu and select "Update". This will add all the cores you need for non-lightgun gaming and includes the folders to put your ROMs. This can take a while (around 10 mins). Once the process is complete, reboot your MiSTer.
 
 There are three options to install the `Install_SindenLightgunDriver.sh` script:
+
+## Installing the Sinden Lightgun driver, cores and configs
 
 ### Option 1: Copy the Script to the SD Card
 
@@ -359,10 +365,7 @@ If you find that the lightgun is only moving on the X-axis, this is probably bec
 
 ## MiSTer updates breaking
 
-For this version of the software to work it requires USB video support in the Linux Kernel which is disabled by default on the MiSTer.  So this installation script installs a custom version, you can see the changes required in the kernel for supporting Sinden Lightgun here:
-https://github.com/MrLightgun/Linux-Kernel_MiSTer
-
-If a new linux MiSTer kernel is released without a customized kernel then recommend contacting Sinden support and asking them to release an updated kernel with updated changes or finding a kind volunteer to build an updated kernel in with these changes in the above github.
+Users should now be able to do update all on their MiSTer without any risks of the Sinden Lightgun functionality stopping.
 
 ### Replaced the camera module? The Sinden software won't let you set the new ID
 
@@ -449,7 +452,7 @@ python3 Tools/camtest.py /dev/video0
 
 ## Special Thanks
 
-This project to add Sinden Lightgun support owes a huge debt of gratitude to Nolan Nicholson, who assisted with the development and setup, and Wiggy from the Sinden Lightgun Discord, who helped push to make it happen and assisted with the scripts and testing.  Additional thanks to Matt_RetroGamer from the Sinden Lightgun discord who helped make the scripts run so much better for easier installation.  Flandango from the MiSTerFPGA forum for helping to compile the updated MiSTer kernel with USB video support.  Lukabratzee for helping fix the profiles so the lightgun worked in the menus without needing to be manually configured.  Terminator2k2 for adding some additional cores.
+This project to add Sinden Lightgun support owes a huge debt of gratitude to Nolan Nicholson, who assisted with the development and setup, and Wiggy from the Sinden Lightgun Discord, who helped push to make it happen and assisted with the scripts and testing.  Additional thanks to Matt_RetroGamer from the Sinden Lightgun discord who helped make the scripts run so much better for easier installation.  Flandango from the MiSTerFPGA forum for helping to compile the updated MiSTer kernel with USB video support.  Lukabratzee for helping fix the profiles so the lightgun worked in the menus without needing to be manually configured.  Terminator2k2 for adding some additional cores.  Thanks to Alphanu1 for providing a video device library that no longer needed a custom linux kernel for the Sinden Lightgun to work.
 
 ## Note
 
