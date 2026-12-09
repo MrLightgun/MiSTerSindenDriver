@@ -53,8 +53,8 @@ if ! grep -q "SindenLightgunStart" "$HOOK" 2>/dev/null; then
 (
     i=0
     while [ $i -lt 60 ]; do
-        if ls /dev/ttyACM* >/dev/null 2>&1 && [ -e /dev/video0 ]; then
-            sleep 2
+        if ls /dev/ttyACM* >/dev/null 2>&1 ; then
+            sleep 3
             /bin/bash /media/fat/Scripts/SindenLightgunStart_Default.sh
             exit 0
         fi
