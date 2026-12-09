@@ -24,10 +24,10 @@ echo "Moved Sinden mgl Files."
 cd $SINDEN_SCRIPTS_PATH/MiSTerSindenDriver-main/StartupScripts
 cp -f *.sh /media/fat/Scripts
 
-# Copy tweaked kernel
-cd $SINDEN_SCRIPTS_PATH/MiSTerSindenDriver-main/Kernel/MiSTerFPGA/MrFusion2.7/
-cp -f /media/fat/linux/zImage_dtb /media/fat/linux/zImage_dtb_backup
-cp -f zImage_dtb /media/fat/linux/zImage_dtb
+# Copy tweaked kernel - no longer required as of 9th December 2026
+# cd $SINDEN_SCRIPTS_PATH/MiSTerSindenDriver-main/Kernel/MiSTerFPGA/MrFusion2.7/
+# cp -f /media/fat/linux/zImage_dtb /media/fat/linux/zImage_dtb_backup
+# cp -f zImage_dtb /media/fat/linux/zImage_dtb
 
 
 # Copy over configs to setup lightgun as joystick correctly on MiSTer menu and in cores
